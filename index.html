@@ -68,36 +68,58 @@
     <div class="gallery-images">
         <div class="picture">
             <p>jimny × 山 × アウトドア</p>
-             <img src="images/jimny_location_outdoor.jpg">
+             <img src="images/jimny_location_outdoor.jpg" data-target="mountain-outdoor">
         </div>
          <div class="picture">
             <p>jimny × 山 × 星空</p>
-              <img src="images/jimny_location_hoshizora.jpg">
+              <img src="images/jimny_location_hoshizora.jpg" data-target="mountain-hoshizora">
         </div>
         <div class="picture">
             <p>jimny × 山 × 紅葉</p>
-              <img src="images/jimny_location_kouyou.jpg">
+              <img src="images/jimny_location_kouyou.jpg" data-target="mountain-kouyou">
         </div>
         <div class="picture">
             <p>jimny × 海 × 海水浴</p>
-             <img src="images/jimny_location_sea.jpg">
+             <img src="images/jimny_location_sea.jpg" data-target="sea-bath">
         </div>
         <div class="picture">
             <p>jimny × 海 × 夕焼け</p>
-             <img src="images/jimny_location_yuyake.jpg">
+             <img src="images/jimny_location_yuyake.jpg" data-target="sea-sunset">
         </div>
         <div class="picture">
             <p>jimny × 海 × カフェ</p>
-              <img src="images/jimny_location_cafe.jpg">
+              <img src="images/jimny_location_cafe.jpg" data-target="sea-cafe">
         </div>
-    
-        
-        
-    
-       
-       
-    
-       
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+        <p class="site-footer__tittle">クラシックを乗せて、走る。</p>
+        <p class="site-footer__tagline">パーツ選びからイメージできる、ジムニー内装レトロカスタムのwebサイト</p>
+
+        <nav class="site-footer__nav" aria-label="フッターナビゲーション">
+            <a href="index.html">TOP</a>
+            <a href="custom.html">カスタム部位</a>
+            <a href="recommend.html">おすすめセット</a>
+            <a href="jimny.html">jimnyについて</a>
+            <a href="about.html">サイトについて</a>
+        </nav>
+
+        <p class="site-footer__note">
+            ※掲載画像は実在アイテムをベースにAIで作成・抽出したイメージです。
+        </p>
+        <p class="site-footer__copyright">&copy; 2026 クラシックを乗せて、走る</p>
+    </div>
+    </footer>
+
+    <div class="gallery-modal" id="galleryModal" aria-hidden="true">
+    <div class="gallery-modal__backdrop" id="galleryModalBackdrop"></div>
+    <div class="gallery-modal__content">
+      <button type="button" class="gallery-modal__close" id="galleryModalClose" aria-label="閉じる">×</button>
+    <p class="gallery-modal__caption" id="galleryModalCaption"></p>
+      <img src="" alt="" class="gallery-modal__img" id="galleryModalImg">
+      <a href="recommend.html" class="gallery-modal__btn" id="galleryModalBtn">おすすめセットへ</a>
     </div>
   </div>
 

@@ -107,7 +107,7 @@ body {
     cursor: pointer;
     border: none;
     
-    transition: transform 0.7s ease, box-shadow 0.7 ease;
+    transition: transform 0.7s ease, box-shadow 0.7s ease;
 
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.15);
 }   
@@ -155,7 +155,7 @@ body {
     background-repeat: no-repeat;
 }
 
-.castom-zone {
+.custom-zone {
     background-color: transparent;
     border: 6px solid white;
     border-radius: 10px;
@@ -198,6 +198,196 @@ body {
 
 }
 
+.gallery-images .picture {
+  overflow: visible;
+}
+
+.gallery-images .picture img {
+  cursor: pointer;
+  transition: transform 0.7s ease, box-shadow 0.7s ease;
+}
+
+.gallery-images .picture img:hover {
+  transform: scale(1.05) translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+.gallery-images .picture img:active {
+    transform: scale(1.02)translateY(1px);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.gallery-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  box-sizing: border-box;
+}
+
+.gallery-modal.is-open {
+  display: flex;
+}
+
+.gallery-modal__backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.78);
+}
+
+.gallery-modal__content {
+  position: relative;
+  z-index: 2;
+  max-width: 900px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.gallery-modal__caption {
+  margin: 0;
+  font-family: "Yusei Magic", sans-serif;
+  font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+  color: #ffffff;
+  text-align: center;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
+}
+
+.gallery-modal__img {
+  max-width: 100%;
+  max-height: 70vh;
+  width: auto;
+  height: auto;
+  display: block;
+  border-radius: 8px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+}
+
+.gallery-modal__btn {
+  display: inline-block;
+  padding: 12px 28px;
+  background-image: linear-gradient(rgba(20, 14, 10, 0.45),rgba(20, 14, 10, 0.45)),
+  url("images/button_background.jpg");
+  background-size: cover;
+  background-repeat: no-repeat;
+  color: #ffffff;
+  text-decoration: none;
+  font-family: "Yusei Magic", sans-serif;
+  font-size: 1rem;
+  border-radius: 999px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  transition: transform 0.25s ease, background-color 0.25s ease;
+}
+
+.gallery-modal__btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+}
+
+.gallery-modal__close {
+  position: fixed;
+  top: 20px;
+  right: 24px;
+  z-index: 3;
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.gallery-modal__close:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.site-footer {
+  margin-top: 150px;
+    position: relative;
+  color: #f5f0e8;
+  padding: 64px 20px 48px;
+  text-align: center;
+  font-family: "Yusei Magic", sans-serif;
+}
+
+/* 木目模様が強すぎて文字が読みにくい場合のうっすら暗幕 */
+.site-footer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(20, 14, 10, 0.45);
+  pointer-events: none;
+}
+
+.site-footer__inner {
+  position: relative;
+  max-width: 720px;
+  margin: 0 auto;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+}
+
+.site-footer__title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  margin: 0 0 8px;
+}
+
+.site-footer__tagline {
+  font-size: 0.92rem;
+  line-height: 1.8;
+  margin: 0 0 28px;
+  opacity: 0.92;
+}
+
+.site-footer__nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px 24px;
+  margin-bottom: 32px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid rgba(245, 240, 232, 0.25);
+}
+
+.site-footer__nav a {
+  color: #f5f0e8;
+  text-decoration: none;
+  font-size: 0.9rem;
+  letter-spacing: 0.04em;
+  transition: opacity 0.2s ease;
+}
+
+.site-footer__nav a:hover {
+  opacity: 0.7;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.site-footer__note {
+  font-size: 0.78rem;
+  line-height: 1.7;
+  margin: 0 0 10px;
+  opacity: 0.85;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+}
+
+.site-footer__copyright {
+  font-size: 0.78rem;
+  margin: 0;
+  opacity: 0.75;
+  letter-spacing: 0.05em;
+}
+
+
 
 
 
@@ -209,9 +399,17 @@ body {
     bottom: 24px;
     z-index: 100;
     padding: 12px 18px;
-    background-color: #333;
+    background-image: url("images/back-btn.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    font-family: "Yusei Magic", sans-serif;
     color: #fff;
     text-decoration: none;
+    font-weight: bold;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.3);
     border-radius: 30px;
     font-size: 14px;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
@@ -221,13 +419,13 @@ body {
     transition: opacity 0.3s, visibility 0.3s, transform 0.3s;
 }
 
-.back-btn .is-show {
+.back-btn.is-show {
     opacity: 1;
     visibility: visible;
 }
 
 .back-btn:hover {
-    transform: tranlateY(-3px);
+    transform: translateY(-3px);
 }
 
 
@@ -259,7 +457,7 @@ h2 {
     border-radius: 10px;
     
     
-    transition: transform 0.7s ease, box-shadow 0.7 ease;
+    transition: transform 0.7s ease, box-shadow 0.7s ease;
 
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.15);
 }   
@@ -294,7 +492,7 @@ h2 {
     padding-top: 60px;
 }
 
-#shiftnob-h2 {
+#doornobcover-h2 {
     padding-top: 60px;
 }
 
@@ -333,6 +531,424 @@ h2 {
 .part-set img {
     width: 800px;
 }
+
+
+
+
+
+.prise-select {
+    background-color: transparent;
+    border: 6px solid white;
+    border-radius: 10px;
+    max-width: 900px;
+    margin: 0 auto;
+    /* 上・右・下・左 の順（時計回り） */
+    padding: 30px 40px 60px 40px;
+}
+
+.prise-custom  {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.prise-custom button {
+    width: 250px;
+    height: 100px;
+    font-family: "Yusei Magic", sans-serif;
+    color: white;
+    cursor: pointer;
+    border: none;
+    background-color: rgb(255, 255, 255, 0.5);
+    border-radius: 10px;
+    
+    
+    transition: transform 0.7s ease, box-shadow 0.7s ease;
+
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.15);
+}   
+
+.prise-custom button:hover {
+    transform: scale(1.05) translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+.prise-custom button:active {
+    transform: scale(1.02) translateY(1px);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.site-about {
+    color: white;
+    font-size: 20px;
+    font-family: "Yusei Magic", sans-serif;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 20px;
+    line-height: 1.9;
+    text-align: center;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+}
+
+.what-start {
+    font-size: 30px;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+}
+
+.fin-image {
+    font-size: 30px;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+}
+
+.small-text {
+    font-size: 12px;
+    padding-top: 20px;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+}
+
+
+/* 導入テキスト */
+.intro-text {
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.8;
+  margin-bottom: 36px;
+}
+
+/* 年代選択ボックス */
+.era-selector-box {
+  width: 100%;
+  background: none;
+  background-color: transparent;
+  padding: 40px 20px 50px;
+}
+
+/* 見出しとボタン全体を囲む角丸の白枠 */
+.era-frame {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 32px 36px 40px;
+  border: 4px solid #ffffff;
+  border-radius: 36px; /* 全体の枠の角を丸める */
+  background: none;
+  text-align: center;
+}
+
+.selector-title {
+  font-family: "Yusei Magic", sans-serif;
+  text-align: center;
+  color: #ffffff;
+  font-weight: bold;
+  letter-spacing: 0.08em;
+  margin: 0 auto 28px;
+}
+
+.era-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px 28px;
+}
+
+.era-btn {
+  font-family: "Yusei Magic", sans-serif;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 168px;
+  height: 58px;
+  background-color: rgba(255, 255, 255, 0.45);
+  border: none;
+  border-radius: 12px;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 20px;
+  font-weight: bold;
+  letter-spacing: 0.06em;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.era-btn:hover {
+  background-color: rgba(255, 255, 255, 0.65);
+  transform: translateY(-2px);
+}
+
+/* タイムライン全体 */
+.timeline-wrapper {
+  position: relative;
+}
+
+.era-section {
+  scroll-margin-top: 70px; /* ヘッダーの高さ分だけ余白を確保して着地 */
+  margin-bottom: 32px;
+}
+
+.era-heading {
+  text-align: center;
+  font-size: 24px;
+  font-weight: normal;
+  margin-bottom: 12px;
+}
+
+.timeline-track {
+  position: relative;
+  padding: 16px 0 32px;
+}
+
+/* 中央の縦線（背景の薄いガイド線） */
+.center-line-bg {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  background-color: #e2e2e2;
+  transform: translateX(-50%);
+}
+
+/* スクロール連動で下に伸びる中央線 */
+.center-line-progress {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 2px;
+  height: 0%; /* JSで0%〜100%に更新 */
+  background-color: #888;
+  transform: translateX(-50%);
+  transition: height 0.1s linear;
+}
+
+/* 各年代のアイテム行 */
+.timeline-item {
+  position: relative;
+  box-sizing: border-box;
+  width: 50%;
+  margin-bottom: 24px;
+}
+
+.timeline-item:last-child {
+  margin-bottom: 0;
+}
+
+/* 右側配置アイテム */
+.timeline-item.right {
+  margin-left: 50%;
+  padding-left: 44px;
+}
+
+/* 左側配置アイテム */
+.timeline-item.left {
+  margin-left: 0;
+  padding-right: 44px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+/* 年代の横棒（アニメーション前：幅0） */
+.branch-line {
+  position: absolute;
+  top: 10px;
+  height: 2px;
+  width: 36px;
+  background-color: #888;
+  transform: scaleX(0);
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 右側アイテムの横棒は中央から右へ伸びる */
+.timeline-item.right .branch-line {
+  left: 0;
+  transform-origin: left center;
+}
+
+/* 左側アイテムの横棒は中央から左へ伸びる */
+.timeline-item.left .branch-line {
+  right: 0;
+  transform-origin: right center;
+}
+
+/* スクロール表示時に横棒が伸びる */
+.timeline-item.is-visible .branch-line {
+  transform: scaleX(1);
+}
+
+/* テキストと写真のコンテナ（アニメーション前：下に下がって透明） */
+.item-content {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.65s ease 0.2s, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
+}
+
+.timeline-item.left .item-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+/* スクロール表示時に下から浮かび上がる */
+.timeline-item.is-visible .item-content {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.item-label {
+  font-family: "Yusei Magic", sans-serif;
+  color: white;
+  font-size: 14px;
+  line-height: 1.45;
+  margin-bottom: 8px;
+}
+
+.timeline-item.left .item-label {
+  text-align: right;
+}
+
+/* 写真が入る四角枠 */
+.photo-box {
+  width: 210px;
+  height: 185px;
+  background-color: #ffffff;
+  border: 1px solid #888;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.photo-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* 2枚横並びの写真グループ（1995, 1998, 2018） */
+.photo-group {
+  display: flex;
+  gap: 14px;
+}
+
+.photo-group .photo-box {
+  width: 165px;
+  height: 155px;
+}
+
+/* 参考リンクセクション */
+.reference-section {
+  margin-top: 80px;
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.reference-heading {
+  font-weight: bold;
+  margin-bottom: 8px;
+  color: #555;
+}
+
+.reference-links {
+  list-style: none;
+}
+
+.reference-links a {
+  color: #2b6cb0;
+  text-decoration: underline;
+}
+
+.reference-links a:hover {
+  opacity: 0.75;
+}
+
+
+/* レスポンシブ対応（スマホ幅） */
+@media (max-width: 768px) {
+  .site-header {
+    justify-content: center;
+    padding: 0 12px;
+  }
+
+  .global-nav ul {
+    gap: 12px;
+  }
+
+  .global-nav a {
+    font-size: 11px;
+  }
+
+  /* スマホ時は中央線を左寄せにして見やすく調整 */
+  .center-line-bg,
+  .center-line-progress {
+    left: 20px;
+  }
+
+  .timeline-item,
+  .timeline-item.right,
+  .timeline-item.left {
+    width: 100%;
+    margin-left: 0;
+    padding-left: 52px;
+    padding-right: 0;
+    align-items: flex-start;
+  }
+
+  .timeline-item.left .branch-line {
+    right: auto;
+    left: 20px;
+    transform-origin: left center;
+  }
+
+  .timeline-item.right .branch-line {
+    left: 20px;
+  }
+
+  .timeline-item.left .item-content {
+    align-items: flex-start;
+  }
+
+  .timeline-item.left .item-label {
+    text-align: left;
+  }
+
+  .photo-box {
+    width: 100%;
+    max-width: 260px;
+    height: 180px;
+  }
+
+  .photo-group {
+    flex-wrap: wrap;
+  }
+
+  .photo-group .photo-box {
+    width: 140px;
+    height: 130px;
+  }
+}
+
+
+
+
+
+
 
 
 
@@ -476,3 +1092,5 @@ html {
     
 
 }
+
+
