@@ -81,7 +81,7 @@ document.addEventListener("DOMContentLoaded", () => {
       modalImg.src = img.getAttribute("src");
       modalImg.alt = title;
       modalCaption.textContent = title;
-      modalBtn.href = target ? `recommend.html#${target}` : "recommend.html";
+      location.href = target ? `recommend.html#${target}` : "recommend.html";
 
       modal.classList.add("is-open");
       modal.setAttribute("aria-hidden", "false");

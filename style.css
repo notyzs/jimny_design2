@@ -191,11 +191,17 @@ body {
     display: block;
 }
 
-.picture p {
-    font-family: "Yusei Magic", sans-serif;
-    color: white;
-    text-align: center;
+.gallery-image .picture p {
+   display: block;
+  text-decoration: none;
 
+}
+
+.picture p {
+  font-family: "Yusei Magic", sans-serif;
+  color: white;
+  text-align: center;
+  margin: 0 0 8px;
 }
 
 .gallery-images .picture {
@@ -532,54 +538,137 @@ h2 {
     width: 800px;
 }
 
-
-
-
-
-.prise-select {
-    background-color: transparent;
-    border: 6px solid white;
-    border-radius: 10px;
-    max-width: 900px;
-    margin: 0 auto;
-    /* 上・右・下・左 の順（時計回り） */
-    padding: 30px 40px 60px 40px;
+#prise-select .gallery-images {
+    margin-top: 24px;
+    margin-bottom: 40px;
 }
 
-.prise-custom  {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
-    max-width: 800px;
-    margin: 0 auto;
-    text-align: center;
+.category-grid-section {
+  padding: 24px 0 40px;
+  max-width: 1200px;
+  margin: 0 auto;
 }
 
-.prise-custom button {
-    width: 250px;
-    height: 100px;
-    font-family: "Yusei Magic", sans-serif;
-    color: white;
-    cursor: pointer;
-    border: none;
-    background-color: rgb(255, 255, 255, 0.5);
-    border-radius: 10px;
-    
-    
-    transition: transform 0.7s ease, box-shadow 0.7s ease;
-
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.15);
-}   
-
-.prise-custom button:hover {
-    transform: scale(1.05) translateY(-3px);
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  max-width: 1200px;
+  margin: 0 auto;
 }
 
-.prise-custom button:active {
-    transform: scale(1.02) translateY(1px);
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+.category-grid .picture {
+  display: block;
+  text-decoration: none;
+  overflow: visible;
 }
+
+.category-card:hover {
+  transform: translateY(-3px);
+  opacity: 0.8;
+}
+
+.category-card-title {
+  font-family: "Yusei Magic" sans-serif;
+  color: #ffffff;
+  text-align: center;
+  font-size: 1rem;
+  font-weight: normal;
+  margin: 0 0 8px;
+}
+
+.category-card-img {
+  width: 100%;
+  overflow: visible;
+}
+
+.category-card-img img {
+  width: 100%;
+  height: auto;
+  display: block;
+  cursor: pointer;
+  transition: transform 0.7s ease, box-shadow 0.7s ease;
+}
+
+.category-grid .picture:hover .category-card-img img {
+  transform: scale(1.05) translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+.category-grid .picture:active .category-card-img img {
+  transform: scale(1.02) translateY(1px);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+@media (max-width: 768px) {
+  .category-grid {
+    grid-template-columns: repeat(2, 1fr);
+    padding: 0 12px;
+    box-sizing: border-box;
+  }
+}
+
+/* 詳細セクション一覧 */
+.details-wrapper {
+  padding: 40px 80px 80px;
+}
+
+.detail-section {
+  padding: 50px 0;
+}
+
+.detail-title {
+  text-align: center;
+  font-size: 20px;
+  font-weight: normal;
+  margin-bottom: 35px;
+}
+
+.detail-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 50px;
+  margin-bottom: 30px;
+}
+
+.detail-img img {
+  width: 380px;
+  height: 250px;
+  border: 1px solid #666;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #fff;
+  font-size: 12px;
+  color: #555;
+  flex-shrink: 0;
+}
+
+.parts-list {
+  font-family: "Yusei Magic", sans-serif;
+  color: white;
+  font-size: 14px;
+  line-height: 2.2;
+}
+
+.part-list li {
+  color: white;
+}
+
+
+.detail-text {
+  font-family: "Yusei Magic", sans-serif;
+  max-width: 680px;
+  margin: 0 auto;
+  font-size: 17px;
+  color: #ffffff;
+  text-align: left;
+}
+
+
+
+
 
 
 
@@ -862,7 +951,7 @@ h2 {
 .reference-heading {
   font-weight: bold;
   margin-bottom: 8px;
-  color: #555;
+  color: #ffffff;
 }
 
 .reference-links {
@@ -870,13 +959,25 @@ h2 {
 }
 
 .reference-links a {
-  color: #2b6cb0;
+  color: #ffffff;
   text-decoration: underline;
 }
 
 .reference-links a:hover {
   opacity: 0.75;
 }
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 /* レスポンシブ対応（スマホ幅） */
@@ -942,6 +1043,12 @@ h2 {
     width: 140px;
     height: 130px;
   }
+
+  .gallery-images {
+        grid-template-columns: repeat(2, 1fr);
+        padding: 0 12px;
+        box-sizing: border-box;
+    }
 }
 
 
