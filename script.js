@@ -32,11 +32,11 @@ thumbs.forEach(thumb => {
 
 
 const backBtn = document.getElementById('back-to-select');
-const customZone = document.querySelector('.custom-zone');
+const returnTarget = document.querySelector('.custom-zone, .prise-select');
 
-if (backBtn && customZone) {
+if (backBtn && returnTarget) {
   const toggleBackBtn = () => {
-    const targetPosition = customZone.getBoundingClientRect().top + window.scrollY;
+    const targetPosition = returnTarget.getBoundingClientRect().top + window.scrollY;
 
     if (window.scrollY > targetPosition + 100) {
       backBtn.classList.add('is-show');
@@ -49,13 +49,14 @@ if (backBtn && customZone) {
   window.addEventListener('resize', toggleBackBtn, { passive: true });
   toggleBackBtn();
 
-backBtn.addEventListener('click', (e) => {
-  e.preventDefault();
-  customZone.scrollIntoView({
-    behavior: 'smooth',
-    block: 'center'
+  backBtn.addEventListener('click', (e) => {
+    e.preventDefault();
+    const y = returnTarget.getBoundingClientRect().top + window.scrollY - 60;
+    window.scrollTo({
+      top: Math.max(0, y),
+      behavior: 'smooth'
     });
-});
+  });
 }
 
 document.addEventListener("DOMContentLoaded", () => {
